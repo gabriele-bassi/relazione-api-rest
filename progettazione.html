@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progettazione API — PokeAPI Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <a href="index.html">Relazione Tecnica</a>
+      <span>API REST e Architetture Web</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="approfondimento.html">Approfondimento</a>
+      <a href="progettazione.html" class="active">Progettazione</a>
+      <a href="documentazione.html">Documentazione</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="container">
+
+    <h1 class="page-title">Progettazione API</h1>
+    <p class="page-subtitle">
+      Una dashboard interattiva che interroga l'API pubblica PokeAPI.
+      Inserisci il nome di un Pokemon e scopri la risposta JSON completa
+      e una tabella riassuntiva dei dati principali.
+    </p>
+
+    <div class="card">
+      <h3>Cerca un Pokemon</h3>
+      <p>
+        Usa la barra qui sotto per cercare un Pokemon tramite l'API pubblica
+        <strong>PokeAPI</strong> (<a href="https://pokeapi.co/" target="_blank" style="color:var(--accent-light);">pokeapi.co</a>).
+        Scrivi un nome (es. <em>pikachu</em>, <em>charizard</em>) oppure un numero,
+        e clicca su "Cerca Pokemon".
+      </p>
+
+      <div class="search-area">
+        <input type="text" id="pokemonInput" placeholder="Es: pikachu, charizard, mewtwo, 25..." value="pikachu">
+        <button class="btn-primary" id="searchBtn">Cerca Pokemon</button>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="response-area">
+
+        <div class="response-panel" id="jsonPanel">
+          <h4>Risposta JSON</h4>
+          <div class="json-block" id="jsonContent">
+            Premi "Cerca Pokemon" per vedere la risposta JSON completa.
+          </div>
+        </div>
+
+        <div class="response-panel" id="tablePanel">
+          <h4>Dati organizzati</h4>
+          <table class="poke-table">
+            <thead>
+              <tr>
+                <th>Proprieta</th>
+                <th>Valore</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr><td colspan="2" style="color:var(--text-muted);text-align:center;padding:2rem 0;">
+                Clicca "Cerca Pokemon" per visualizzare i dati.
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>Come funziona?</h3>
+      <p>
+        Quando clicchi su "Cerca Pokemon", il browser fa una richiesta <strong>GET</strong>
+        all'endpoint <code>https://pokeapi.co/api/v2/pokemon/{nome}</code> dell'API PokeAPI.
+        La risposta è in formato <strong>JSON</strong> e contiene tutte le informazioni
+        relative al Pokemon richiesto.
+      </p>
+      <p>
+        La parte sinistra mostra la risposta JSON <strong>grezza</strong> (così come arriva dal server),
+        mentre la parte destra organizza i dati in una <strong>tabella</strong> più leggibile.
+        Se il Pokemon non esiste, l'API restituisce un errore <strong>404</strong> e
+        la dashboard mostra un messaggio chiaro all'utente.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    Relazione Tecnica Avanzata — API REST e Architetture Web &bull; 2025
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentazione Tecnica — API REST</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <a href="index.html">Relazione Tecnica</a>
+      <span>API REST e Architetture Web</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="approfondimento.html">Approfondimento</a>
+      <a href="progettazione.html">Progettazione</a>
+      <a href="documentazione.html" class="active">Documentazione</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="container">
+
+    <h1 class="page-title">Documentazione Tecnica</h1>
+    <p class="page-subtitle">
+      Specifiche degli endpoint utilizzati, metodi HTTP, esempi di payload JSON
+      e strategie di gestione degli errori.
+    </p>
+
+    <!-- ENDPOINT -->
+    <div class="card">
+      <h2>Endpoint e URI</h2>
+      <p>
+        La dashboard interattiva utilizza un unico endpoint RESTful dell'API pubblica
+        <strong>PokeAPI</strong>. L'URI segue le best practice REST:
+        uso di sostantivi plurali (<code>/pokemon</code>), assenza di estensioni
+        (nessun <code>.php</code> o <code>.html</code>) e parametri dinamici
+        per identificare la risorsa specifica.
+      </p>
+
+      <table class="doc-table">
+        <tr>
+          <th>Endpoint</th>
+          <th>Servizio</th>
+          <th>Descrizione</th>
+        </tr>
+        <tr>
+          <td><span class="code-inline">GET /api/v2/pokemon/{nome}</span></td>
+          <td>PokeAPI</td>
+          <td>Recupera i dettagli di un Pokemon (nome, tipo, statistiche, sprite)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- METODI E PAYLOAD -->
+    <div class="card">
+      <h2>Metodi e Payload</h2>
+      <p>
+        La dashboard utilizza il solo metodo <strong>GET</strong> per recuperare
+        i dati dal server. Non sono richiesti body di richiesta (payload) perché
+        il parametro di ricerca è passato direttamente nell'URL.
+      </p>
+
+      <table class="doc-table">
+        <tr>
+          <th>Metodo</th>
+          <th>Endpoint</th>
+          <th>Body richiesta</th>
+          <th>Esempio risposta (JSON)</th>
+        </tr>
+        <tr>
+          <td><span class="method-badge get">GET</span></td>
+          <td><span class="code-inline">/api/v2/pokemon/pikachu</span></td>
+          <td>Assente</td>
+          <td>
+            <span class="code-inline">{ "name": "pikachu", "id": 25, "types": [...], "stats": [...], "sprites": {...} }</span>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin-top:1rem;">
+        <strong>Esempio di risposta JSON semplificata:</strong>
+      </p>
+      <div class="code-block">{
+  "name": "pikachu",
+  "id": 25,
+  "height": 4,
+  "weight": 60,
+  "types": [
+    { "slot": 1, "type": { "name": "electric" } }
+  ],
+  "stats": [
+    { "base_stat": 35, "stat": { "name": "hp" } },
+    { "base_stat": 55, "stat": { "name": "attack" } },
+    { "base_stat": 40, "stat": { "name": "defense" } },
+    { "base_stat": 90, "stat": { "name": "speed" } }
+  ],
+  "sprites": {
+    "front_default": "https://...",
+    "other": {
+      "official-artwork": {
+        "front_default": "https://..."
+      }
+    }
+  }
+}</div>
+    </div>
+
+    <!-- GESTIONE ERRORI -->
+    <div class="card">
+      <h2>Gestione degli Errori</h2>
+      <p>
+        Quando il client (la dashboard) fa una richiesta alla PokeAPI, ci sono diversi
+        scenari che possono verificarsi. Ecco come vengono gestiti:
+      </p>
+
+      <table class="doc-table">
+        <tr>
+          <th>Codice</th>
+          <th>Significato</th>
+          <th>Cosa succede</th>
+          <th>Messaggio all'utente</th>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--green);">200</strong></td>
+          <td>OK</td>
+          <td>Il Pokemon esiste. I dati vengono mostrati nella dashboard.</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--red);">404</strong></td>
+          <td>Non trovato</td>
+          <td>Il nome o numero inserito non corrisponde a nessun Pokemon.</td>
+          <td>"Errore 404 — Pokemon non trovato. Controlla il nome o il numero."</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--red);">500</strong></td>
+          <td>Errore server</td>
+          <td>Il server PokeAPI ha un problema temporaneo.</td>
+          <td>"Errore 500 — Il server non risponde. Riprova più tardi."</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--orange);">—</strong></td>
+          <td>Errore di rete</td>
+          <td>Il browser non riesce a contattare il server (es. assenza di connessione).</td>
+          <td>"Errore di connessione: [dettagli]"</td>
+        </tr>
+      </table>
+
+      <div class="card" style="background:#080a10;border-color:var(--border);margin-top:1rem;">
+        <h3>Codice di gestione errori (JavaScript)</h3>
+        <p style="font-size:0.85rem;">
+          Il sistema controlla il codice di stato della risposta. Se non è 200,
+          mostra un messaggio specifico in base al codice. Eventuali errori di rete
+          vengono catturati da un blocco <code>catch</code>.
+        </p>
+        <div class="code-block">if (!response.ok) {
+  if (response.status === 404) {
+    // Pokemon non trovato
+  } else if (response.status === 500) {
+    // Errore server
+  }
+}
+
+// Se la connessione cade, il blocco catch
+// mostra un messaggio generico</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    Relazione Tecnica Avanzata — API REST e Architetture Web &bull; 2025
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

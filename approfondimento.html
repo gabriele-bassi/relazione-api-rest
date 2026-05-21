@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approfondimento Teorico — API REST</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <a href="index.html">Relazione Tecnica</a>
+      <span>API REST e Architetture Web</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="approfondimento.html" class="active">Approfondimento</a>
+      <a href="progettazione.html">Progettazione</a>
+      <a href="documentazione.html">Documentazione</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <div class="container">
+
+    <h1 class="page-title">Approfondimento Teorico</h1>
+    <p class="page-subtitle">
+      L'evoluzione delle API: dal protocollo RPC al dominio di REST.
+      Un percorso semplice per capire come siamo arrivati alle API moderne.
+    </p>
+
+    <!-- SEZIONE 1: RPC -->
+    <div class="card">
+      <h2>1. Remote Procedure Call (RPC)</h2>
+      <p>
+        Negli anni '80 e '90, il primo modo serio per far comunicare due computer tra loro
+        si chiamava <strong>RPC</strong> (Remote Procedure Call). L'idea era semplice:
+        un programma chiedeva a un altro computer di eseguire una funzione, come se fosse
+        una funzione locale. Sembrava comodo, ma aveva un grosso limite.
+      </p>
+      <p>
+        Client e server dovevano conoscersi molto bene: stesso linguaggio, stessa piattaforma,
+        stesso formato di chiamata. Se una delle due parti cambiava qualcosa, l'altra si rompeva.
+        Era un sistema <strong>troppo rigido</strong> e difficile da far scalare.
+      </p>
+    </div>
+
+    <!-- SEZIONE 2: SOAP -->
+    <div class="card">
+      <h2>2. SOAP — Più potente, ma ancora troppo complesso</h2>
+      <p>
+        Alla fine degli anni '90 arrivò <strong>SOAP</strong> (Simple Object Access Protocol),
+        spinto da grandi aziende come Microsoft e IBM. SOAP usava XML per descrivere tutto:
+        le richieste, le risposte, le regole di comunicazione.
+      </p>
+      <p>
+        Il punto di forza era la <strong>precisione</strong>: ogni servizio era descritto da
+        un documento WSDL che diceva esattamente cosa fare. Il punto debole era la
+        <strong>complessità</strong>: per fare anche una semplice richiesta servivano
+        chilometri di XML, e lo stack di protocolli (WS-Security, WS-ReliableMessaging, ecc.)
+        era talmente pesante che molti sviluppatori lo trovavano frustrante.
+      </p>
+      <p>
+        SOAP funzionava bene in ambienti aziendali (banche, assicurazioni), ma era
+        troppo lento e macchinoso per il web moderno, per le app mobili o per i servizi
+        cloud.
+      </p>
+    </div>
+
+    <!-- SEZIONE 3: REST -->
+    <div class="card">
+      <h2>3. REST — La svolta semplice e flessibile</h2>
+      <p>
+        Nel 2000, <strong>Roy Fielding</strong> introdusse nella sua tesi di dottorato
+        un nuovo modo di progettare API: <strong>REST</strong> (Representational State Transfer).
+        L'idea geniale era usare gli strumenti che il web già offriva:
+      </p>
+      <ul>
+        <li><strong>URL</strong> per identificare le risorse (es. <code>/utenti/42</code>)</li>
+        <li><strong>Verbi HTTP</strong> per le operazioni (GET per leggere, POST per creare, PUT per aggiornare, DELETE per eliminare)</li>
+        <li><strong>JSON</strong> per scambiare i dati (leggero e veloce)</li>
+      </ul>
+      <p>
+        REST è <strong>stateless</strong>: ogni richiesta contiene tutte le informazioni
+        necessarie, il server non deve ricordarsi nulla tra una chiamata e l'altra.
+        Questo lo rende perfetto per il cloud, dove mille server possono rispondere
+        alle richieste senza doversi coordinare.
+      </p>
+    </div>
+
+    <!-- SEZIONE 4: PERCHE REST HA VINTO -->
+    <div class="card">
+      <h2>4. Perché REST domina oggi</h2>
+      <p>
+        Secondo i report più recenti (Postman State of API 2024, RapidAPI 2025),
+        oggi <strong>l'84-85% delle API pubbliche usa REST</strong>. GraphQL è al 15%,
+        mentre SOAP è quasi scomparso, usato solo in contesti legacy.
+      </p>
+      <p>
+        I motivi del successo di REST sono chiari:
+      </p>
+      <ul>
+        <li><strong>Semplicità</strong>: si basa su HTTP, che gli sviluppatori già conoscono.</li>
+        <li><strong>Scalabilità</strong>: l'approccio stateless permette di aggiungere server senza problemi.</li>
+        <li><strong>Flessibilità</strong>: funziona con JSON, XML, o qualsiasi altro formato.</li>
+        <li><strong>Ecosistema</strong>: strumenti come OpenAPI (Swagger) permettono di documentare e testare le API facilmente.</li>
+        <li><strong>Prestazioni</strong>: funziona nativamente con HTTP/2 e HTTP/3, per tempi di risposta rapidissimi.</li>
+      </ul>
+      <p>
+        In pratica, REST ha vinto perché ha preso ciò che il web già offriva e lo ha
+        trasformato in un modo semplice, elegante e potente di progettare servizi.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    Relazione Tecnica Avanzata — API REST e Architetture Web &bull; 2025
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
